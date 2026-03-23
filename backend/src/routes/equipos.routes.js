@@ -1,0 +1,14 @@
+import { Router } from 'express';
+import { cambiarEstadoEquipo, crearEquipo, detalleEquipo, equipoEstadoValidation, equipoValidation, listarEquipos, actualizarEquipo } from '../controllers/equipos.controller.js';
+import { authRequired, requirePermission } from '../middleware/auth.middleware.js';
+import { validateRequest } from '../middleware/validate.middleware.js';
+import { asyncHandler } from '../utils/asyncHandler.js';
+import { param } from 'express-validator';
+const router = Router();
+router.use(authRequired);
+router.get('/', requirePermission('equipos.ver'), asyncHandler(listarEquipos));
+router.get('/:id', requirePermission('equipos.historial'), [param('id').isInt().withMessage('Id inválido.')], validateRequest, asyncHandler(detalleEquipo));
+router.post('/', requirePermission('equipos.crear'), equipoValidation, validateRequest, asyncHandler(crearEquipo));
+router.put('/:id', requirePermission('equipos.editar'), [param('id').isInt().withMessage('Id inválido.'), ...equipoValidation], validateRequest, asyncHandler(actualizarEquipo));
+router.put('/:id/estado', requirePermission('equipos.cambiar_estado'), equipoEstadoValidation, validateRequest, asyncHandler(cambiarEstadoEquipo));
+export default router;

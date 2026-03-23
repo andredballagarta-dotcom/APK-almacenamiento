@@ -1,0 +1,13 @@
+import { Router } from 'express';
+import { asignarPermisos, crearUsuario, listarUsuarios, permisosValidation, actualizarUsuario, usuarioValidation } from '../controllers/usuarios.controller.js';
+import { authRequired, requirePermission } from '../middleware/auth.middleware.js';
+import { validateRequest } from '../middleware/validate.middleware.js';
+import { asyncHandler } from '../utils/asyncHandler.js';
+import { param } from 'express-validator';
+const router = Router();
+router.use(authRequired);
+router.get('/', requirePermission('usuarios.ver'), asyncHandler(listarUsuarios));
+router.post('/', requirePermission('usuarios.crear'), usuarioValidation, validateRequest, asyncHandler(crearUsuario));
+router.put('/:id', requirePermission('usuarios.editar'), [param('id').isInt().withMessage('Id inválido.'), ...usuarioValidation], validateRequest, asyncHandler(actualizarUsuario));
+router.put('/:id/permisos', requirePermission('permisos.gestionar'), permisosValidation, validateRequest, asyncHandler(asignarPermisos));
+export default router;

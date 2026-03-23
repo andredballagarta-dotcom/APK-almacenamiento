@@ -1,0 +1,13 @@
+import { Router } from 'express';
+import { crearOrdenCompra, crearOrdenTrabajo, idValidation, listarOrdenesCompra, listarOrdenesTrabajo, ordenCompraValidation, ordenTrabajoValidation, actualizarOrdenTrabajo } from '../controllers/ordenes.controller.js';
+import { authRequired, requirePermission } from '../middleware/auth.middleware.js';
+import { validateRequest } from '../middleware/validate.middleware.js';
+import { asyncHandler } from '../utils/asyncHandler.js';
+const router = Router();
+router.use(authRequired);
+router.get('/compras', requirePermission('ordenes_compra.ver'), asyncHandler(listarOrdenesCompra));
+router.post('/compras', requirePermission('ordenes_compra.crear'), ordenCompraValidation, validateRequest, asyncHandler(crearOrdenCompra));
+router.get('/trabajo', requirePermission('ordenes_trabajo.ver'), asyncHandler(listarOrdenesTrabajo));
+router.post('/trabajo', requirePermission('ordenes_trabajo.crear'), ordenTrabajoValidation, validateRequest, asyncHandler(crearOrdenTrabajo));
+router.put('/trabajo/:id', requirePermission('ordenes_trabajo.editar'), idValidation, ordenTrabajoValidation, validateRequest, asyncHandler(actualizarOrdenTrabajo));
+export default router;

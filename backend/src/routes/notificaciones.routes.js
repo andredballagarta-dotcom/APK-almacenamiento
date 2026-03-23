@@ -1,0 +1,10 @@
+import { Router } from 'express';
+import { getNotificaciones, marcarNotificacionLeida, markValidation } from '../controllers/notificaciones.controller.js';
+import { authRequired, requirePermission } from '../middleware/auth.middleware.js';
+import { validateRequest } from '../middleware/validate.middleware.js';
+import { asyncHandler } from '../utils/asyncHandler.js';
+const router = Router();
+router.use(authRequired);
+router.get('/', requirePermission('notificaciones.ver'), asyncHandler(getNotificaciones));
+router.patch('/:id/leida', requirePermission('notificaciones.ver'), markValidation, validateRequest, asyncHandler(marcarNotificacionLeida));
+export default router;

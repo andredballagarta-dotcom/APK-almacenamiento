@@ -1,0 +1,12 @@
+import { Router } from 'express';
+import { actualizarCliente, crearCliente, clienteValidation, idValidation, inactivarCliente, listarClientes } from '../controllers/clientes.controller.js';
+import { authRequired, requirePermission } from '../middleware/auth.middleware.js';
+import { validateRequest } from '../middleware/validate.middleware.js';
+import { asyncHandler } from '../utils/asyncHandler.js';
+const router = Router();
+router.use(authRequired);
+router.get('/', requirePermission('clientes.ver'), asyncHandler(listarClientes));
+router.post('/', requirePermission('clientes.crear'), clienteValidation, validateRequest, asyncHandler(crearCliente));
+router.put('/:id', requirePermission('clientes.editar'), idValidation, clienteValidation, validateRequest, asyncHandler(actualizarCliente));
+router.patch('/:id/inactivar', requirePermission('clientes.inactivar'), idValidation, validateRequest, asyncHandler(inactivarCliente));
+export default router;

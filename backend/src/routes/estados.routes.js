@@ -1,0 +1,10 @@
+import { Router } from 'express';
+import { crearEstado, estadoValidation, listarEstadosDetallados } from '../controllers/estados.controller.js';
+import { authRequired, requirePermission } from '../middleware/auth.middleware.js';
+import { validateRequest } from '../middleware/validate.middleware.js';
+import { asyncHandler } from '../utils/asyncHandler.js';
+const router = Router();
+router.use(authRequired);
+router.get('/', requirePermission('estados.ver'), asyncHandler(listarEstadosDetallados));
+router.post('/', requirePermission('estados.gestionar'), estadoValidation, validateRequest, asyncHandler(crearEstado));
+export default router;

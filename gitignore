@@ -1,0 +1,43 @@
+# Dependencias
+**/node_modules/
+
+# Expo / React Native
+mobile-app/.expo/
+mobile-app/android/
+mobile-app/ios/
+
+# Build / distribución
+**/dist/
+**/build/
+*.apk
+*.aab
+
+# Variables de entorno
+**/.env
+**/.env.*
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Cobertura y temporales
+coverage/
+.tmp/
+temp/
+.cache/
+
+# Archivos del sistema operativo
+.DS_Store
+Thumbs.db
+
+# Archivos de editores
+.vscode/
+.idea/
+
+# Archivos de Expo locales
+.expo-shared/
+
+# Otros archivos no necesarios en el repositorio
+*.log

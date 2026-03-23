@@ -1,0 +1,38 @@
+import express from 'express';
+import cors from 'cors';
+import helmet from 'helmet';
+import morgan from 'morgan';
+import { env } from './config/env.js';
+import authRoutes from './routes/auth.routes.js';
+import dashboardRoutes from './routes/dashboard.routes.js';
+import catalogoRoutes from './routes/catalogo.routes.js';
+import clientesRoutes from './routes/clientes.routes.js';
+import equiposRoutes from './routes/equipos.routes.js';
+import estadosRoutes from './routes/estados.routes.js';
+import ordenesRoutes from './routes/ordenes.routes.js';
+import usuariosRoutes from './routes/usuarios.routes.js';
+import bitacoraRoutes from './routes/bitacora.routes.js';
+import notificacionesRoutes from './routes/notificaciones.routes.js';
+import dispositivosRoutes from './routes/dispositivos.routes.js';
+import { errorHandler, notFound } from './middleware/error.middleware.js';
+
+export const app = express();
+app.use(helmet());
+app.use(cors({ origin: env.clientUrl || true }));
+app.use(morgan('dev'));
+app.use(express.json());
+
+app.get('/api/health', (_req, res) => res.json({ ok: true, message: 'API funcionando' }));
+app.use('/api/auth', authRoutes);
+app.use('/api/dashboard', dashboardRoutes);
+app.use('/api/catalogos', catalogoRoutes);
+app.use('/api/clientes', clientesRoutes);
+app.use('/api/equipos', equiposRoutes);
+app.use('/api/estados', estadosRoutes);
+app.use('/api/ordenes', ordenesRoutes);
+app.use('/api/usuarios', usuariosRoutes);
+app.use('/api/bitacora', bitacoraRoutes);
+app.use('/api/notificaciones', notificacionesRoutes);
+app.use('/api/dispositivos', dispositivosRoutes);
+app.use(notFound);
+app.use(errorHandler);
